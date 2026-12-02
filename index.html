@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meteo Monte Labbro · Arcidosso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2ec; --ink:#16241f; --soft:#5b6d64; --panel:rgba(255,255,255,.72); --line:rgba(22,36,31,.12); --accent:#d9822b;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1815;--ink:#e9f0ea;--soft:#93a69b;--panel:rgba(22,36,31,.72);--line:rgba(233,240,234,.14);--accent:#f0a24f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1815;--ink:#e9f0ea;--soft:#93a69b;--panel:rgba(22,36,31,.72);--line:rgba(233,240,234,.14);--accent:#f0a24f;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.5;min-height:100vh}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.hero{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/9;background:#26362f;box-shadow:0 20px 50px -20px rgba(0,0,0,.45)}
+.hero img,.hero svg{width:100%;height:100%;object-fit:cover;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,transparent 30%,transparent 50%,rgba(0,0,0,.72) 100%);pointer-events:none}
+.live{position:absolute;top:16px;left:16px;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);color:#fff;padding:6px 12px;border-radius:99px;font-size:.82rem}
+.dot{width:8px;height:8px;border-radius:50%;background:#5be08a;box-shadow:0 0 0 0 rgba(91,224,138,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(91,224,138,0)}100%{box-shadow:0 0 0 0 rgba(91,224,138,0)}}
+.cap{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:clamp(16px,3vw,32px);color:#fff}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.9rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.01em}
+.sub{opacity:.85;margin-top:6px;font-size:clamp(.85rem,1.6vw,1rem)}
+.now{text-align:right;white-space:nowrap}
+.temp{font-family:Fraunces,Georgia,serif;font-size:clamp(3rem,9vw,6rem);line-height:.9;font-weight:400}
+.cond{font-size:clamp(.9rem,1.8vw,1.15rem);margin-top:4px}
+.stats{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px}
+.stat{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.stat .k{color:var(--soft);font-size:.85rem}
+.stat .v{font-size:1.7rem;font-weight:500;margin-top:2px}
+.stat .v small{font-size:.9rem;color:var(--soft);font-weight:400}
+.stat .n{color:var(--soft);font-size:.82rem;margin-top:2px}
+.arrow{display:inline-block;width:22px;height:22px;vertical-align:-3px;color:var(--accent);transition:transform .8s}
+h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.4rem;margin:28px 4px 12px}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 10px;text-align:center}
+.day:first-child{border-color:var(--accent)}
+.day .d{font-weight:700;text-transform:capitalize}
+.day .i{font-size:2.1rem;margin:6px 0}
+.day .t{font-size:1.05rem}
+.day .t span{color:var(--soft)}
+.day .r{color:var(--soft);font-size:.82rem;margin-top:2px}
+footer{margin:28px 4px 8px;color:var(--soft);font-size:.8rem;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+footer a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:640px){
+  .hero{aspect-ratio:4/5}
+  .cap{flex-direction:column;align-items:flex-start}
+  .now{text-align:left}
+  .days{grid-template-columns:repeat(5,minmax(92px,1fr));overflow-x:auto;padding-bottom:6px}
+}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}.arrow{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero" aria-label="Webcam in diretta">
+    <div class="live"><span class="dot"></span><span id="stamp">In attesa della foto…</span></div>
+    <img id="cam" alt="Vista dalla webcam verso il Monte Labbro" hidden>
+    <svg id="ph" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Segnaposto montagna">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d5a6b"/><stop offset="1" stop-color="#d9a066"/></linearGradient></defs>
+      <rect width="800" height="450" fill="url(#g)"/>
+      <circle cx="610" cy="160" r="38" fill="#ffe3a8" opacity=".9"/>
+      <path d="M0 330 L170 200 L290 290 L440 150 L620 300 L740 230 L800 270 V450 H0Z" fill="#2a4237"/>
+      <path d="M0 380 L200 300 L380 370 L560 310 L800 380 V450 H0Z" fill="#1b2c25"/>
+    </svg>
+    <div class="cap">
+      <div>
+        <h1>Monte Labbro</h1>
+        <p class="sub">Arcidosso · Monte Amiata, Toscana</p>
+      </div>
+      <div class="now">
+        <div class="temp" id="temp">--°</div>
+        <div class="cond" id="cond">Carico i dati…</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Condizioni attuali">
+    <div class="stat"><div class="k">Vento</div><div class="v"><svg class="arrow" id="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg> <span id="wind">--</span> <small>km/h</small></div><div class="n" id="wdir">&nbsp;</div></div>
+    <div class="stat"><div class="k">Raffiche</div><div class="v"><span id="gust">--</span> <small>km/h</small></div></div>
+    <div class="stat"><div class="k">Percepita</div><div class="v"><span id="feel">--</span><small>°C</small></div></div>
+    <div class="stat"><div class="k">Umidità</div><div class="v"><span id="hum">--</span><small>%</small></div></div>
+    <div class="stat"><div class="k">Pressione</div><div class="v"><span id="pres">--</span> <small>hPa</small></div></div>
+    <div class="stat"><div class="k">Pioggia oggi</div><div class="v"><span id="rain">--</span> <small>mm</small></div></div>
+    <div class="stat"><div class="k">Alba</div><div class="v" id="sunrise">--:--</div></div>
+    <div class="stat"><div class="k">Tramonto</div><div class="v" id="sunset">--:--</div></div>
+  </section>
+
+  <h2>Prossimi giorni</h2>
+  <section class="days" id="days" aria-label="Previsioni"></section>
+
+  <footer>
+    <span id="upd">Dati meteo: Open-Meteo</span>
+    <span>Altre mappe e modelli su <a href="https://www.windy.com/42.869/11.538?42.869,11.538,11" target="_blank" rel="noopener">Windy</a></span>
+  </footer>
+</main>
+
+<script>
+/* ====== IMPOSTAZIONI: modifica solo qui ====== */
+const CONFIG = {
+  webcam: "webcam.jpg",        // percorso/URL della foto che la webcam sovrascrive ad ogni upload
+  webcamRefreshSec: 60,        // ogni quanti secondi ricaricare la foto
+  weatherRefreshMin: 10,       // ogni quanti minuti aggiornare i dati meteo
+  lat: 42.869, lon: 11.538,    // Arcidosso / Monte Labbro (ritocca se vuoi le coordinate esatte della webcam)
+};
+/* ============================================= */
+const $ = id => document.getElementById(id);
+const WMO = {0:["☀️","Sereno"],1:["🌤️","Poco nuvoloso"],2:["⛅","Parzialmente nuvoloso"],3:["☁️","Coperto"],45:["🌫️","Nebbia"],48:["🌫️","Nebbia con brina"],51:["🌦️","Pioviggine leggera"],53:["🌦️","Pioviggine"],55:["🌧️","Pioviggine intensa"],61:["🌧️","Pioggia debole"],63:["🌧️","Pioggia"],65:["🌧️","Pioggia forte"],66:["🌧️","Pioggia gelata"],67:["🌧️","Pioggia gelata forte"],71:["🌨️","Neve debole"],73:["🌨️","Neve"],75:["❄️","Neve forte"],77:["🌨️","Granelli di neve"],80:["🌦️","Rovesci deboli"],81:["🌧️","Rovesci"],82:["⛈️","Rovesci violenti"],85:["🌨️","Rovesci di neve"],86:["🌨️","Forti rovesci di neve"],95:["⛈️","Temporale"],96:["⛈️","Temporale con grandine"],99:["⛈️","Forte temporale con grandine"]};
+const DIRS=["Nord","Nord-Est","Est","Sud-Est","Sud","Sud-Ovest","Ovest","Nord-Ovest"];
+const hhmm = d => d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
+const r = (x,n=0) => x==null?"--":Number(x).toFixed(n);
+
+/* ---- Webcam ---- */
+function loadCam(){
+  const url = CONFIG.webcam + (CONFIG.webcam.includes("?")?"&":"?") + "t=" + Date.now();
+  const im = new Image();
+  im.onload = () => {
+    const cam = $("cam"); cam.src = im.src; cam.hidden = false; $("ph").style.display = "none";
+    fetch(CONFIG.webcam,{method:"HEAD",cache:"no-store"}).then(res=>{
+      const lm = res.headers.get("Last-Modified");
+      $("stamp").textContent = "Webcam · " + hhmm(lm?new Date(lm):new Date());
+    }).catch(()=>{ $("stamp").textContent = "Webcam · " + hhmm(new Date()); });
+  };
+  im.onerror = () => { if(!$("cam").src) $("stamp").textContent = "Foto non ancora disponibile"; };
+  im.src = url;
+}
+
+/* ---- Meteo ---- */
+async function loadWeather(){
+  const q = new URLSearchParams({
+    latitude:CONFIG.lat, longitude:CONFIG.lon, timezone:"auto", forecast_days:5, wind_speed_unit:"kmh",
+    current:"temperature_2m,apparent_temperature,relative_humidity_2m,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code",
+    daily:"weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunrise,sunset"
+  });
+  try{
+    const j = await (await fetch("https://api.open-meteo.com/v1/forecast?"+q)).json();
+    const c = j.current, d = j.daily, w = WMO[c.weather_code]||["",""];
+    $("temp").textContent = r(c.temperature_2m)+"°";
+    $("cond").textContent = w[0]+" "+w[1];
+    $("wind").textContent = r(c.wind_speed_10m);
+    $("gust").textContent = r(c.wind_gusts_10m);
+    $("feel").textContent = r(c.apparent_temperature);
+    $("hum").textContent = r(c.relative_humidity_2m);
+    $("pres").textContent = r(c.pressure_msl);
+    $("rain").textContent = r(d.precipitation_sum[0],1);
+    $("sunrise").textContent = hhmm(new Date(d.sunrise[0]));
+    $("sunset").textContent = hhmm(new Date(d.sunset[0]));
+    const deg = c.wind_direction_10m;
+    $("arr").style.transform = "rotate("+((deg+180)%360)+"deg)"; /* la freccia indica dove va il vento */
+    $("wdir").textContent = "da "+DIRS[Math.round(deg/45)%8];
+    $("days").innerHTML = d.time.map((t,i)=>{
+      const x = WMO[d.weather_code[i]]||["",""];
+      const name = i===0?"Oggi":new Date(t).toLocaleDateString("it-IT",{weekday:"short"});
+      return `<div class="day"><div class="d">${name}</div><div class="i" title="${x[1]}">${x[0]}</div><div class="t">${r(d.temperature_2m_max[i])}° <span>${r(d.temperature_2m_min[i])}°</span></div><div class="r">💧 ${r(d.precipitation_probability_max[i])}%</div></div>`;
+    }).join("");
+    $("upd").textContent = "Dati meteo: Open-Meteo · aggiornati alle "+hhmm(new Date());
+  }catch(e){ $("cond").textContent = "Dati meteo non disponibili"; }
+}
+
+loadCam(); loadWeather();
+setInterval(loadCam, CONFIG.webcamRefreshSec*1000);
+setInterval(loadWeather, CONFIG.weatherRefreshMin*60000);
+</script>
+</body>
+</html>
