@@ -1,0 +1,28 @@
+name: Aggiorna Webcam Windy
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  cattura-foto:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v4
+
+      - name: Installa FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Scatta foto dalla EZVIZ C8C
+        run: |
+          ffmpeg -y -rtsp_transport tcp -i "${{ secrets.RTSP_URL }}" -vframes 1 -q:v 2 snapshot.jpg
+
+      - name: Pubblica snapshot.jpg
+        run: |
+          git config user.name "Webcam Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add snapshot.jpg
+          git commit --amend -m "Aggiornamento webcam" || git commit -m "Aggiornamento webcam"
+          git push -f origin main
