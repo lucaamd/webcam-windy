@@ -104,9 +104,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 <script>
 /* ====== IMPOSTAZIONI: modifica solo qui ====== */
 const CONFIG = {
-  webcam: "https://raw.githubusercontent.com/lucaamd/webcam-cam/main/cam.jpg",  // foto caricata dal telefono ogni 30 min
+  webcam: "https://raw.githubusercontent.com/lucaamd/webcam-cam/main/cam.jpg",  // foto caricata dal telefono ogni 10 min
   commitApi: "https://api.github.com/repos/lucaamd/webcam-cam/commits/main",    // serve per leggere l'orario dell'ultimo scatto
-  webcamRefreshSec: 300,       // ogni quanti secondi ricontrollare la foto (la camera scatta ogni 30 min)
+  webcamRefreshSec: 120,       // ogni quanti secondi ricontrollare la foto (la camera scatta ogni 10 min)
   weatherRefreshMin: 10,       // ogni quanti minuti aggiornare i dati meteo
   lat: 42.7932, lon: 11.6004,  // Santa Fiora (zona Selva), coordinate della webcam
 };
