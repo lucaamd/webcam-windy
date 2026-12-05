@@ -104,8 +104,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 <script>
 /* ====== IMPOSTAZIONI: modifica solo qui ====== */
 const CONFIG = {
-  webcam: "webcam.jpg",        // percorso/URL della foto che la webcam sovrascrive ad ogni upload
-  webcamRefreshSec: 60,        // ogni quanti secondi ricaricare la foto
+  webcam: "https://raw.githubusercontent.com/lucaamd/webcam-cam/main/cam.jpg",  // foto caricata dal telefono ogni 30 min
+  commitApi: "https://api.github.com/repos/lucaamd/webcam-cam/commits/main",    // serve per leggere l'orario dell'ultimo scatto
+  webcamRefreshSec: 300,       // ogni quanti secondi ricontrollare la foto (la camera scatta ogni 30 min)
   weatherRefreshMin: 10,       // ogni quanti minuti aggiornare i dati meteo
   lat: 42.869, lon: 11.538,    // Arcidosso / Monte Labbro (ritocca se vuoi le coordinate esatte della webcam)
 };
@@ -122,10 +123,10 @@ function loadCam(){
   const im = new Image();
   im.onload = () => {
     const cam = $("cam"); cam.src = im.src; cam.hidden = false; $("ph").style.display = "none";
-    fetch(CONFIG.webcam,{method:"HEAD",cache:"no-store"}).then(res=>{
-      const lm = res.headers.get("Last-Modified");
-      $("stamp").textContent = "Webcam · " + hhmm(lm?new Date(lm):new Date());
-    }).catch(()=>{ $("stamp").textContent = "Webcam · " + hhmm(new Date()); });
+    fetch(CONFIG.commitApi,{cache:"no-store"}).then(res=>res.json()).then(j=>{
+      const d = new Date(j.commit.committer.date);
+      $("stamp").textContent = "Webcam · " + d.toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit"}) + " " + hhmm(d);
+    }).catch(()=>{ $("stamp").textContent = "Webcam in diretta"; });
   };
   im.onerror = () => { if(!$("cam").src) $("stamp").textContent = "Foto non ancora disponibile"; };
   im.src = url;
