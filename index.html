@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meteo Monte Labbro · Arcidosso</title>
+<title>Meteo Monte Labbro · Santa Fiora</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -72,7 +72,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
     <div class="cap">
       <div>
         <h1>Monte Labbro</h1>
-        <p class="sub">Arcidosso · Monte Amiata, Toscana</p>
+        <p class="sub">Santa Fiora · Monte Amiata, Toscana</p>
       </div>
       <div class="now">
         <div class="temp" id="temp">--°</div>
@@ -97,7 +97,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 
   <footer>
     <span id="upd">Dati meteo: Open-Meteo</span>
-    <span>Altre mappe e modelli su <a href="https://www.windy.com/42.869/11.538?42.869,11.538,11" target="_blank" rel="noopener">Windy</a></span>
+    <span>Altre mappe e modelli su <a href="https://www.windy.com/42.7932/11.6004?42.7932,11.6004,11" target="_blank" rel="noopener">Windy</a></span>
   </footer>
 </main>
 
@@ -108,7 +108,7 @@ const CONFIG = {
   commitApi: "https://api.github.com/repos/lucaamd/webcam-cam/commits/main",    // serve per leggere l'orario dell'ultimo scatto
   webcamRefreshSec: 300,       // ogni quanti secondi ricontrollare la foto (la camera scatta ogni 30 min)
   weatherRefreshMin: 10,       // ogni quanti minuti aggiornare i dati meteo
-  lat: 42.869, lon: 11.538,    // Arcidosso / Monte Labbro (ritocca se vuoi le coordinate esatte della webcam)
+  lat: 42.7932, lon: 11.6004,  // Santa Fiora (zona Selva), coordinate della webcam
 };
 /* ============================================= */
 const $ = id => document.getElementById(id);
