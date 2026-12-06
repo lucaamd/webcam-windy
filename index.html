@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meteo Monte Labbro · Santa Fiora</title>
-<meta name="description" content="Webcam e meteo in tempo reale da Monte Labbro, Santa Fiora (Monte Amiata): vento, temperatura e previsioni.">
+<title>Meteo Santa Fiora</title>
+<meta name="description" content="Webcam e meteo in tempo reale da Santa Fiora (Monte Amiata): vento, temperatura e previsioni.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
-<meta property="og:title" content="Meteo Monte Labbro · Santa Fiora">
+<meta property="og:title" content="Meteo Santa Fiora">
 <meta property="og:description" content="Webcam aggiornata ogni 10 minuti, vento, temperatura e previsioni.">
 <meta property="og:url" content="https://lucaamd.github.io/webcam-windy/">
 <meta property="og:image" content="https://raw.githubusercontent.com/lucaamd/webcam-cam/main/cam.jpg">
@@ -43,7 +43,8 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(91,224,138,0)}100%{box-shadow:0 0 0 0 rgba(91,224,138,0)}}
 .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:clamp(16px,3vw,32px);color:#fff}
 h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.9rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.01em}
-.sub{opacity:.85;margin-top:6px;font-size:clamp(.85rem,1.6vw,1rem)}
+.sub{opacity:.95;font-weight:500;font-size:clamp(1.05rem,2.6vw,1.5rem)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .now{text-align:right;white-space:nowrap}
 .temp{font-family:Fraunces,Georgia,serif;font-size:clamp(3rem,9vw,6rem);line-height:.9;font-weight:400}
 .cond{font-size:clamp(.9rem,1.8vw,1.15rem);margin-top:4px}
@@ -84,7 +85,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 <main>
   <section class="hero" aria-label="Webcam in diretta">
     <div class="live"><span class="dot"></span><span id="stamp">In attesa della foto…</span></div>
-    <img id="cam" alt="Vista dalla webcam verso il Monte Labbro" hidden>
+    <img id="cam" alt="Vista dalla webcam su Santa Fiora" hidden>
     <button class="fs" id="fs" type="button" aria-label="Apri la foto a schermo intero" title="Schermo intero" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
     </button>
@@ -97,7 +98,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
     </svg>
     <div class="cap">
       <div>
-        <h1>Monte Labbro</h1>
+        <h1 class="sr">Meteo Santa Fiora</h1>
         <p class="sub">Santa Fiora · Monte Amiata, Toscana</p>
       </div>
       <div class="now">
@@ -132,7 +133,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
     <span id="upd">Dati meteo: Open-Meteo</span>
     <span><span id="wcam" hidden><a id="wlink" href="#" target="_blank" rel="noopener">Questa webcam su Windy</a> · </span>Altre mappe e modelli su <a href="https://www.windy.com/42.7932/11.6004?42.7932,11.6004,11" target="_blank" rel="noopener">Windy</a></span>
   </footer>
-  <div class="ver"><a href="novita.html">Release <b>v1.4</b> · Novità e modifiche →</a></div>
+  <div class="ver"><a href="novita.html">Release <b>v1.5</b> · Novità e modifiche →</a></div>
 </main>
 
 <script>
