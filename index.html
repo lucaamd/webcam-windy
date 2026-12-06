@@ -139,9 +139,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 <script>
 /* ====== IMPOSTAZIONI: modifica solo qui ====== */
 const CONFIG = {
-  webcam: "https://raw.githubusercontent.com/lucaamd/webcam-cam/main/cam.jpg",  // foto caricata dal telefono ogni 10 min
-  commitApi: "https://api.github.com/repos/lucaamd/webcam-cam/commits/main",    // serve per leggere l'orario dell'ultimo scatto
-  webcamRefreshSec: 120,       // ogni quanti secondi ricontrollare la foto (la camera scatta ogni 10 min)
+  repo: "lucaamd/webcam-cam",                                                   // repository GitHub dove il telefono carica la foto (cam.jpg)
+  webcam: "https://raw.githubusercontent.com/lucaamd/webcam-cam/main/cam.jpg",  // indirizzo di riserva, usato solo se l'API di GitHub non risponde
+  webcamRefreshSec: 30,        // ogni quanti secondi controllare se c'è una nuova foto (controllo leggero, la foto si scarica solo se è cambiata)
   weatherRefreshMin: 10,       // ogni quanti minuti aggiornare i dati meteo
   lat: 42.7932, lon: 11.6004,  // Santa Fiora (zona Selva), coordinate della webcam
   focusMobile: "58% 50%",      // su telefono: quale parte della foto tenere (X Y: 0% = sinistra, 100% = destra)
@@ -155,20 +155,41 @@ const DIRS=["Nord","Nord-Est","Est","Sud-Est","Sud","Sud-Ovest","Ovest","Nord-Ov
 const hhmm = d => d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
 const r = (x,n=0) => x==null?"--":Number(x).toFixed(n);
 
-/* ---- Webcam ---- */
-function loadCam(){
-  const url = CONFIG.webcam + (CONFIG.webcam.includes("?")?"&":"?") + "t=" + Date.now();
+/* ---- Webcam ----
+   Ogni nuova foto è un nuovo commit su GitHub, con un codice (sha) diverso.
+   La pagina legge il codice dell'ultimo commit (richiesta leggera) e scarica la foto
+   da un indirizzo che contiene quel codice: così non può restare in cache una foto vecchia. */
+let lastSha = null, lastFallback = 0;
+function showCam(src){
   const im = new Image();
   im.onload = () => {
-    const cam = $("cam"); cam.src = im.src; cam.hidden = false; $("ph").style.display = "none"; $("fs").hidden = false;
-    if(!$("lb").hidden) $("lbimg").src = im.src;
-    fetch(CONFIG.commitApi,{cache:"no-store"}).then(res=>res.json()).then(j=>{
-      const d = new Date(j.commit.committer.date);
-      $("stamp").textContent = "Webcam · " + d.toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit"}) + " " + hhmm(d);
-    }).catch(()=>{ $("stamp").textContent = "Webcam in diretta"; });
+    const cam = $("cam"); cam.src = src; cam.hidden = false; $("ph").style.display = "none"; $("fs").hidden = false;
+    if(!$("lb").hidden) $("lbimg").src = src;
   };
-  im.onerror = () => { if(!$("cam").src) $("stamp").textContent = "Foto non ancora disponibile"; };
-  im.src = url;
+  im.src = src;
+}
+function stampCam(d){
+  $("stamp").textContent = "Webcam · " + d.toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit"}) + " " + hhmm(d);
+}
+async function loadCam(){
+  try{
+    const res = await fetch("https://api.github.com/repos/"+CONFIG.repo+"/commits/main",{cache:"no-cache"});
+    if(!res.ok) throw new Error("api "+res.status);
+    const j = await res.json();
+    stampCam(new Date(j.commit.committer.date));
+    if(j.sha !== lastSha){
+      lastSha = j.sha;
+      showCam("https://raw.githubusercontent.com/"+CONFIG.repo+"/"+j.sha+"/cam.jpg");
+    }
+  }catch(e){
+    /* l'API non risponde (per esempio limite di richieste): uso l'indirizzo di riserva, al massimo ogni 2 minuti */
+    if(Date.now() - lastFallback > 120000){
+      lastFallback = Date.now();
+      showCam(CONFIG.webcam + "?t=" + Date.now());
+      if(!$("cam").src) $("stamp").textContent = "Foto non ancora disponibile";
+      else $("stamp").textContent = "Webcam in diretta";
+    }
+  }
 }
 
 /* ---- Meteo ---- */
