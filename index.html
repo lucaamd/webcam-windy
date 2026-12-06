@@ -48,7 +48,7 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.9rem,5vw
 .now{text-align:right;white-space:nowrap}
 .temp{font-family:Fraunces,Georgia,serif;font-size:clamp(3rem,9vw,6rem);line-height:.9;font-weight:400}
 .cond{font-size:clamp(.9rem,1.8vw,1.15rem);margin-top:4px}
-.stats{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px}
+.stats{margin-top:16px;display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px}
 .stat{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
 .stat .k{color:var(--soft);font-size:.85rem}
 .stat .v{font-size:1.7rem;font-weight:500;margin-top:2px}
@@ -71,6 +71,7 @@ footer a{color:inherit}
 .ver a:hover{color:var(--ink);border-color:var(--accent)}
 .ver b{color:var(--accent);font-weight:700}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){
   .hero{aspect-ratio:var(--m-ratio,4/5)}
   .hero img{object-position:var(--m-pos,50% 50%)}
@@ -117,6 +118,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
     <div class="stat"><div class="k">Pioggia oggi</div><div class="v"><span id="rain">--</span> <small>mm</small></div></div>
     <div class="stat"><div class="k">Alba</div><div class="v" id="sunrise">--:--</div></div>
     <div class="stat"><div class="k">Tramonto</div><div class="v" id="sunset">--:--</div></div>
+    <div class="stat"><div class="k">Durata del giorno</div><div class="v" id="daylen">--</div></div>
+    <div class="stat"><div class="k">Fase lunare</div><div class="v"><span id="moonicon">🌙</span> <span id="moonpct">--</span><small>%</small></div><div class="n" id="moonname">&nbsp;</div></div>
   </section>
 
   <h2>Prossimi giorni</h2>
@@ -133,7 +136,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
     <span id="upd">Dati meteo: Open-Meteo</span>
     <span><span id="wcam" hidden><a id="wlink" href="#" target="_blank" rel="noopener">Questa webcam su Windy</a> · </span>Altre mappe e modelli su <a href="https://www.windy.com/42.7932/11.6004?42.7932,11.6004,11" target="_blank" rel="noopener">Windy</a></span>
   </footer>
-  <div class="ver"><a href="novita.html">Release <b>v1.5</b> · Novità e modifiche →</a></div>
+  <div class="ver"><a href="novita.html">Release <b>v1.6</b> · Novità e modifiche →</a></div>
 </main>
 
 <script>
@@ -154,6 +157,19 @@ const WMO = {0:["☀️","Sereno"],1:["🌤️","Poco nuvoloso"],2:["⛅","Parzi
 const DIRS=["Nord","Nord-Est","Est","Sud-Est","Sud","Sud-Ovest","Ovest","Nord-Ovest"];
 const hhmm = d => d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
 const r = (x,n=0) => x==null?"--":Number(x).toFixed(n);
+
+/* ---- Fase lunare (calcolo astronomico approssimato, errore di qualche ora) ---- */
+const MOON_ICONS=["🌑","🌒","🌓","🌔","🌕","🌖","🌗","🌘"];
+const MOON_NAMES=["Luna nuova","Luna crescente","Primo quarto","Gibbosa crescente","Luna piena","Gibbosa calante","Ultimo quarto","Luna calante"];
+function renderMoon(){
+  const syn = 29.530588853;
+  const days = Date.now()/86400000 + 2440587.5 - 2451550.1; /* giorni dalla luna nuova del 6 gennaio 2000 */
+  const ph = (((days % syn) + syn) % syn) / syn;           /* 0 = nuova, 0.5 = piena */
+  const i = Math.floor(ph*8 + 0.5) % 8;
+  $("moonicon").textContent = MOON_ICONS[i];
+  $("moonpct").textContent = Math.round((1 - Math.cos(2*Math.PI*ph)) / 2 * 100);
+  $("moonname").textContent = MOON_NAMES[i];
+}
 
 /* ---- Webcam ----
    Ogni nuova foto è un nuovo commit su GitHub, con un codice (sha) diverso.
@@ -212,6 +228,8 @@ async function loadWeather(){
     $("rain").textContent = r(d.precipitation_sum[0],1);
     $("sunrise").textContent = hhmm(new Date(d.sunrise[0]));
     $("sunset").textContent = hhmm(new Date(d.sunset[0]));
+    const mins = Math.round((new Date(d.sunset[0]) - new Date(d.sunrise[0])) / 60000);
+    $("daylen").innerHTML = Math.floor(mins/60) + '<small> h</small> ' + (mins%60) + '<small> min</small>';
     const deg = c.wind_direction_10m;
     $("arr").style.transform = "rotate("+((deg+180)%360)+"deg)"; /* la freccia indica dove va il vento */
     $("wdir").textContent = "da "+DIRS[Math.round(deg/45)%8];
@@ -248,7 +266,8 @@ document.documentElement.style.setProperty("--m-pos", CONFIG.focusMobile);
 document.documentElement.style.setProperty("--m-ratio", CONFIG.ratioMobile);
 if(CONFIG.windyWebcamUrl){ $("wlink").href = CONFIG.windyWebcamUrl; $("wcam").hidden = false; }
 
-loadCam(); loadWeather();
+renderMoon(); loadCam(); loadWeather();
+setInterval(renderMoon, 3600000);
 setInterval(loadCam, CONFIG.webcamRefreshSec*1000);
 setInterval(loadWeather, CONFIG.weatherRefreshMin*60000);
 </script>
