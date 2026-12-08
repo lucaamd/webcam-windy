@@ -3,20 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%2316241f%27/%3E%3Ccircle%20cx=%2747%27%20cy=%2719%27%20r=%277%27%20fill=%27%23f0a24f%27/%3E%3Cpath%20d=%27M30%2052L45%2030L60%2052Z%27%20fill=%27%2393a69b%27/%3E%3Cpath%20d=%27M4%2052L27%2015L50%2052Z%27%20fill=%27%23e9f0ea%27/%3E%3Cpath%20d=%27M27%2015L34%2027L29.5%2025L26%2029L22%2025Z%27%20fill=%27%23fff%27/%3E%3C/svg%3E">
-<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
-<link rel="apple-touch-icon" href="data:image/png;base64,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">
-<title>Meteo Santa Fiora</title>
-<meta name="description" content="Webcam e meteo in tempo reale da Santa Fiora (Monte Amiata): vento, temperatura e previsioni.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="it_IT">
-<meta property="og:title" content="Meteo Santa Fiora">
-<meta property="og:description" content="Webcam aggiornata ogni 10 minuti, vento, temperatura e previsioni.">
-<meta property="og:url" content="https://lucaamd.github.io/webcam-windy/">
-<meta property="og:image" content="https://raw.githubusercontent.com/lucaamd/webcam-cam/main/cam.jpg">
-<meta property="og:image:width" content="1920">
-<meta property="og:image:height" content="1080">
-<meta name="twitter:card" content="summary_large_image">
+<title>Meteo Monte Labbro · Arcidosso</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -34,24 +21,15 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 .hero img,.hero svg{width:100%;height:100%;object-fit:cover;display:block}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,transparent 30%,transparent 50%,rgba(0,0,0,.72) 100%);pointer-events:none}
 .live{position:absolute;top:16px;left:16px;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);color:#fff;padding:6px 12px;border-radius:99px;font-size:.82rem}
-.fs{position:absolute;top:16px;right:16px;z-index:3;width:40px;height:40px;display:grid;place-items:center;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);color:#fff;border:0;border-radius:50%;cursor:pointer;transition:background .2s}
-.fs:hover{background:rgba(0,0,0,.7)}
-.fs svg{width:20px;height:20px}
-.fs[hidden]{display:none}
-.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.95);display:flex;align-items:center;justify-content:center}
-.lb[hidden]{display:none}
-.lb img{max-width:100%;max-height:100%;object-fit:contain;display:block}
-.lb .x{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px}
 .dot{width:8px;height:8px;border-radius:50%;background:#5be08a;box-shadow:0 0 0 0 rgba(91,224,138,.7);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(91,224,138,0)}100%{box-shadow:0 0 0 0 rgba(91,224,138,0)}}
 .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:clamp(16px,3vw,32px);color:#fff}
 h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.9rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.01em}
-.sub{opacity:.95;font-weight:500;font-size:clamp(1.05rem,2.6vw,1.5rem)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sub{opacity:.85;margin-top:6px;font-size:clamp(.85rem,1.6vw,1rem)}
 .now{text-align:right;white-space:nowrap}
 .temp{font-family:Fraunces,Georgia,serif;font-size:clamp(3rem,9vw,6rem);line-height:.9;font-weight:400}
 .cond{font-size:clamp(.9rem,1.8vw,1.15rem);margin-top:4px}
-.stats{margin-top:16px;display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px}
+.stats{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px}
 .stat{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
 .stat .k{color:var(--soft);font-size:.85rem}
 .stat .v{font-size:1.7rem;font-weight:500;margin-top:2px}
@@ -69,15 +47,9 @@ h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.4rem;margin:28
 .day .r{color:var(--soft);font-size:.82rem;margin-top:2px}
 footer{margin:28px 4px 8px;color:var(--soft);font-size:.8rem;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
 footer a{color:inherit}
-.ver{margin:4px 4px 24px;text-align:center}
-.ver a{display:inline-flex;align-items:center;gap:6px;color:var(--soft);font-size:.8rem;text-decoration:none;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--panel);transition:color .2s,border-color .2s}
-.ver a:hover{color:var(--ink);border-color:var(--accent)}
-.ver b{color:var(--accent);font-weight:700}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){
-  .hero{aspect-ratio:var(--m-ratio,4/5)}
-  .hero img{object-position:var(--m-pos,50% 50%)}
+  .hero{aspect-ratio:4/5}
   .cap{flex-direction:column;align-items:flex-start}
   .now{text-align:left}
   .days{grid-template-columns:repeat(5,minmax(92px,1fr));overflow-x:auto;padding-bottom:6px}
@@ -89,10 +61,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 <main>
   <section class="hero" aria-label="Webcam in diretta">
     <div class="live"><span class="dot"></span><span id="stamp">In attesa della foto…</span></div>
-    <img id="cam" alt="Vista dalla webcam su Santa Fiora" hidden>
-    <button class="fs" id="fs" type="button" aria-label="Apri la foto a schermo intero" title="Schermo intero" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-    </button>
+    <img id="cam" alt="Vista dalla webcam verso il Monte Labbro" hidden>
     <svg id="ph" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Segnaposto montagna">
       <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d5a6b"/><stop offset="1" stop-color="#d9a066"/></linearGradient></defs>
       <rect width="800" height="450" fill="url(#g)"/>
@@ -102,8 +71,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
     </svg>
     <div class="cap">
       <div>
-        <h1 class="sr">Meteo Santa Fiora</h1>
-        <p class="sub">Santa Fiora · Monte Amiata, Toscana</p>
+        <h1>Monte Labbro</h1>
+        <p class="sub">Arcidosso · Monte Amiata, Toscana</p>
       </div>
       <div class="now">
         <div class="temp" id="temp">--°</div>
@@ -121,38 +90,24 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
     <div class="stat"><div class="k">Pioggia oggi</div><div class="v"><span id="rain">--</span> <small>mm</small></div></div>
     <div class="stat"><div class="k">Alba</div><div class="v" id="sunrise">--:--</div></div>
     <div class="stat"><div class="k">Tramonto</div><div class="v" id="sunset">--:--</div></div>
-    <div class="stat"><div class="k">Durata del giorno</div><div class="v" id="daylen">--</div></div>
-    <div class="stat"><div class="k">Fase lunare</div><div class="v"><span id="moonicon">🌙</span> <span id="moonpct">--</span><small>%</small></div><div class="n" id="moonname">&nbsp;</div></div>
   </section>
 
   <h2>Prossimi giorni</h2>
   <section class="days" id="days" aria-label="Previsioni"></section>
 
-  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto della webcam a schermo intero" hidden>
-  <img id="lbimg" alt="Foto della webcam a schermo intero">
-  <button class="fs x" id="lbx" type="button" aria-label="Chiudi" title="Chiudi">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-  </button>
-</div>
-
   <footer>
     <span id="upd">Dati meteo: Open-Meteo</span>
-    <span><span id="wcam" hidden><a id="wlink" href="#" target="_blank" rel="noopener">Questa webcam su Windy</a> · </span>Altre mappe e modelli su <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a></span>
+    <span>Altre mappe e modelli su <a href="https://www.windy.com/42.869/11.538?42.869,11.538,11" target="_blank" rel="noopener">Windy</a></span>
   </footer>
-  <div class="ver"><a href="novita.html">Release <b>v1.7</b> · Novità e modifiche →</a></div>
 </main>
 
 <script>
 /* ====== IMPOSTAZIONI: modifica solo qui ====== */
 const CONFIG = {
-  repo: "lucaamd/webcam-cam",                                                   // repository GitHub dove il telefono carica la foto (cam.jpg)
-  webcam: "https://raw.githubusercontent.com/lucaamd/webcam-cam/main/cam.jpg",  // indirizzo di riserva, usato solo se l'API di GitHub non risponde
-  webcamRefreshSec: 30,        // ogni quanti secondi controllare se c'è una nuova foto (controllo leggero, la foto si scarica solo se è cambiata)
+  webcam: "webcam.jpg",        // percorso/URL della foto che la webcam sovrascrive ad ogni upload
+  webcamRefreshSec: 60,        // ogni quanti secondi ricaricare la foto
   weatherRefreshMin: 10,       // ogni quanti minuti aggiornare i dati meteo
-  lat: 42.7932, lon: 11.6004,  // Santa Fiora (zona Selva), coordinate della webcam
-  focusMobile: "58% 50%",      // su telefono: quale parte della foto tenere (X Y: 0% = sinistra, 100% = destra)
-  ratioMobile: "4 / 5",        // forma della foto su telefono: "4 / 5" (alta), "1 / 1" (quadrata), "4 / 3" (mostra più paesaggio)
-  windyWebcamUrl: "",          // dopo l'approvazione incolla qui l'indirizzo della tua webcam su Windy: comparirà il link in fondo alla pagina
+  lat: 42.869, lon: 11.538,    // Arcidosso / Monte Labbro (ritocca se vuoi le coordinate esatte della webcam)
 };
 /* ============================================= */
 const $ = id => document.getElementById(id);
@@ -161,54 +116,19 @@ const DIRS=["Nord","Nord-Est","Est","Sud-Est","Sud","Sud-Ovest","Ovest","Nord-Ov
 const hhmm = d => d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
 const r = (x,n=0) => x==null?"--":Number(x).toFixed(n);
 
-/* ---- Fase lunare (calcolo astronomico approssimato, errore di qualche ora) ---- */
-const MOON_ICONS=["🌑","🌒","🌓","🌔","🌕","🌖","🌗","🌘"];
-const MOON_NAMES=["Luna nuova","Luna crescente","Primo quarto","Gibbosa crescente","Luna piena","Gibbosa calante","Ultimo quarto","Luna calante"];
-function renderMoon(){
-  const syn = 29.530588853;
-  const days = Date.now()/86400000 + 2440587.5 - 2451550.1; /* giorni dalla luna nuova del 6 gennaio 2000 */
-  const ph = (((days % syn) + syn) % syn) / syn;           /* 0 = nuova, 0.5 = piena */
-  const i = Math.floor(ph*8 + 0.5) % 8;
-  $("moonicon").textContent = MOON_ICONS[i];
-  $("moonpct").textContent = Math.round((1 - Math.cos(2*Math.PI*ph)) / 2 * 100);
-  $("moonname").textContent = MOON_NAMES[i];
-}
-
-/* ---- Webcam ----
-   Ogni nuova foto è un nuovo commit su GitHub, con un codice (sha) diverso.
-   La pagina legge il codice dell'ultimo commit (richiesta leggera) e scarica la foto
-   da un indirizzo che contiene quel codice: così non può restare in cache una foto vecchia. */
-let lastSha = null, lastFallback = 0;
-function showCam(src){
+/* ---- Webcam ---- */
+function loadCam(){
+  const url = CONFIG.webcam + (CONFIG.webcam.includes("?")?"&":"?") + "t=" + Date.now();
   const im = new Image();
   im.onload = () => {
-    const cam = $("cam"); cam.src = src; cam.hidden = false; $("ph").style.display = "none"; $("fs").hidden = false;
-    if(!$("lb").hidden) $("lbimg").src = src;
+    const cam = $("cam"); cam.src = im.src; cam.hidden = false; $("ph").style.display = "none";
+    fetch(CONFIG.webcam,{method:"HEAD",cache:"no-store"}).then(res=>{
+      const lm = res.headers.get("Last-Modified");
+      $("stamp").textContent = "Webcam · " + hhmm(lm?new Date(lm):new Date());
+    }).catch(()=>{ $("stamp").textContent = "Webcam · " + hhmm(new Date()); });
   };
-  im.src = src;
-}
-function stampCam(d){
-  $("stamp").textContent = "Webcam · " + d.toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit"}) + " " + hhmm(d);
-}
-async function loadCam(){
-  try{
-    const res = await fetch("https://api.github.com/repos/"+CONFIG.repo+"/commits/main",{cache:"no-cache"});
-    if(!res.ok) throw new Error("api "+res.status);
-    const j = await res.json();
-    stampCam(new Date(j.commit.committer.date));
-    if(j.sha !== lastSha){
-      lastSha = j.sha;
-      showCam("https://raw.githubusercontent.com/"+CONFIG.repo+"/"+j.sha+"/cam.jpg");
-    }
-  }catch(e){
-    /* l'API non risponde (per esempio limite di richieste): uso l'indirizzo di riserva, al massimo ogni 2 minuti */
-    if(Date.now() - lastFallback > 120000){
-      lastFallback = Date.now();
-      showCam(CONFIG.webcam + "?t=" + Date.now());
-      if(!$("cam").src) $("stamp").textContent = "Foto non ancora disponibile";
-      else $("stamp").textContent = "Webcam in diretta";
-    }
-  }
+  im.onerror = () => { if(!$("cam").src) $("stamp").textContent = "Foto non ancora disponibile"; };
+  im.src = url;
 }
 
 /* ---- Meteo ---- */
@@ -231,8 +151,6 @@ async function loadWeather(){
     $("rain").textContent = r(d.precipitation_sum[0],1);
     $("sunrise").textContent = hhmm(new Date(d.sunrise[0]));
     $("sunset").textContent = hhmm(new Date(d.sunset[0]));
-    const mins = Math.round((new Date(d.sunset[0]) - new Date(d.sunrise[0])) / 60000);
-    $("daylen").innerHTML = Math.floor(mins/60) + '<small> h</small> ' + (mins%60) + '<small> min</small>';
     const deg = c.wind_direction_10m;
     $("arr").style.transform = "rotate("+((deg+180)%360)+"deg)"; /* la freccia indica dove va il vento */
     $("wdir").textContent = "da "+DIRS[Math.round(deg/45)%8];
@@ -245,34 +163,11 @@ async function loadWeather(){
   }catch(e){ $("cond").textContent = "Dati meteo non disponibili"; }
 }
 
-/* ---- Schermo intero ---- */
-function openLb(){
-  if($("cam").hidden) return;
-  $("lbimg").src = $("cam").src; $("lb").hidden = false; document.body.style.overflow = "hidden";
-  try{ const p = $("lb").requestFullscreen && $("lb").requestFullscreen(); if(p && p.catch) p.catch(()=>{}); }catch(e){}
-  $("lbx").focus();
-}
-function closeLb(){
-  if($("lb").hidden) return;
-  $("lb").hidden = true; document.body.style.overflow = "";
-  if(document.fullscreenElement){ try{ document.exitFullscreen().catch(()=>{}); }catch(e){} }
-  $("fs").focus();
-}
-$("fs").addEventListener("click", openLb);
-$("lbx").addEventListener("click", closeLb);
-$("lb").addEventListener("click", e => { if(e.target.id === "lb") closeLb(); });
-document.addEventListener("keydown", e => { if(e.key === "Escape") closeLb(); });
-document.addEventListener("fullscreenchange", () => { if(!document.fullscreenElement) closeLb(); });
-
-/* ---- Impostazioni di aspetto ---- */
-document.documentElement.style.setProperty("--m-pos", CONFIG.focusMobile);
-document.documentElement.style.setProperty("--m-ratio", CONFIG.ratioMobile);
-if(CONFIG.windyWebcamUrl){ $("wlink").href = CONFIG.windyWebcamUrl; $("wcam").hidden = false; }
-
-renderMoon(); loadCam(); loadWeather();
-setInterval(renderMoon, 3600000);
+loadCam(); loadWeather();
 setInterval(loadCam, CONFIG.webcamRefreshSec*1000);
 setInterval(loadWeather, CONFIG.weatherRefreshMin*60000);
 </script>
+<script data-goatcounter="https://montelabbro.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
