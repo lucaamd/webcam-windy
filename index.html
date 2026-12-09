@@ -25,20 +25,11 @@
 @media(prefers-color-scheme:dark){:root{--bg:#0b1310;--card:#131d19;--ink:#e9f0ea;--soft:#93a69b;--line:rgba(233,240,234,.12);--acc:#6fcf9f;--warm:#f0a24f;--side:#0f1815;color-scheme:dark}}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,sans-serif;display:grid;grid-template-columns:230px 1fr;min-height:100vh}
-aside{background:var(--side);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
-.brand{display:flex;gap:10px;align-items:center;margin:0 6px 24px}
-.logo{width:36px;height:36px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:1.1rem}
-.brand b{letter-spacing:.12em;font-size:.95rem;display:block;line-height:1.2}.brand small{color:var(--soft);letter-spacing:.2em;font-size:.62rem}
-.lbl{font-size:.66rem;letter-spacing:.18em;color:var(--soft);margin:0 10px 8px}
-nav a{display:block;padding:9px 12px;border-radius:10px;color:var(--soft);text-decoration:none;font-weight:500;font-size:.9rem}
-nav a:hover,nav a.on{background:rgba(47,125,91,.13);color:var(--acc)}
-.sf{margin-top:auto;font-size:.74rem;color:var(--soft);padding:8px}
-.sf i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ecc71;margin-right:6px}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,sans-serif;min-height:100vh}
 .wrap{min-width:0}
 .top{display:flex;justify-content:space-between;gap:12px;padding:14px 26px;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--soft);background:var(--side)}
 .top b{color:var(--ink)}
-main{padding:20px 26px 30px;max-width:1300px}
+main{padding:20px 26px 30px;max-width:1300px;margin:0 auto}
 h1{font-size:1.35rem;line-height:1.2}.sub{color:var(--soft);font-size:.9rem;margin-bottom:16px}
 .g{display:grid;gap:14px;margin-bottom:14px}
 .kpis{grid-template-columns:repeat(4,1fr)}.m2{grid-template-columns:1fr 1.25fr}.r3{grid-template-columns:2fr 1fr}
@@ -77,11 +68,12 @@ h2{font-size:1.1rem;margin:2px 0 2px}
 .astro{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}.astro .k2{font-size:.78rem;color:var(--soft)}.astro .v{font-size:1.25rem;font-weight:700}.astro small{font-weight:500;color:var(--soft);font-size:.8rem}
 .foot{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--soft)}
 .foot a{color:var(--acc)}
+.ver{margin:14px 0 4px;text-align:center}
+.ver a{display:inline-flex;align-items:center;gap:6px;color:var(--soft);font-size:.8rem;text-decoration:none;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);transition:color .2s,border-color .2s}
+.ver a:hover{color:var(--ink);border-color:var(--warm)}
+.ver b{color:var(--warm);font-weight:700}
 a:focus-visible,button:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
 @media(max-width:980px){
- body{grid-template-columns:1fr}
- aside{position:static;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}
- .brand{margin:0 14px 0 0}.lbl,.sf{display:none}nav{display:flex;gap:4px}nav a{white-space:nowrap}
  .top,main{padding-left:14px;padding-right:14px}
  .kpis{grid-template-columns:1fr 1fr}.m2,.r3{grid-template-columns:1fr}
 }
@@ -90,12 +82,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--warm);outline-offse
 </style>
 </head>
 <body>
-<aside>
-  <div class="brand"><div class="logo">&#9968;</div><div><b>SANTA FIORA</b><small>METEO &amp; WEBCAM</small></div></div>
-  <div class="lbl">PANORAMICA</div>
-  <nav><a class="on" href="#top">Dashboard</a><a href="#meteo">Condizioni</a><a href="#webcam">Webcam</a><a href="#previsioni">Previsioni</a><a href="#astro">Sole e Luna</a><a href="novita.html">Novit&agrave;</a></nav>
-  <div class="sf"><i></i>Santa Fiora &middot; Monte Amiata</div>
-</aside>
 <div class="wrap" id="top">
 <div class="top"><span><b>Santa Fiora</b> / Dashboard</span><span id="clock">--</span></div>
 <main>
@@ -147,7 +133,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--warm);outline-offse
     </div>
   </section>
 
-  <div class="card foot"><span id="upd">Dati meteo: Open-Meteo</span><span><span id="wcam" hidden><a id="wlink" href="#" target="_blank" rel="noopener">Questa webcam su Windy</a> &middot; </span>Altre mappe e modelli su <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a></span><a href="novita.html">Release <b>v2.0</b> &middot; Novit&agrave; e modifiche &rarr;</a></div>
+  <div class="card foot"><span id="upd">Dati meteo: Open-Meteo</span><span><span id="wcam" hidden><a id="wlink" href="#" target="_blank" rel="noopener">Questa webcam su Windy</a> &middot; </span>Altre mappe e modelli su <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a></span></div>
+  <div class="ver"><a href="novita.html">Release <b>v2.0</b> &middot; Novit&agrave; e modifiche &rarr;</a></div>
 </main>
 </div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto della webcam a schermo intero" hidden>
